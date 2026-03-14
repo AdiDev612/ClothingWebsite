@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign In or create an account for DUSK MNL.">
+  <title>Sign In</title>
+  <link rel="icon" type="image/png" href="assets/images/tablogo1.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ======== NAVBAR ======== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="index.html" class="navbar__logo">
+        <img src="assets/images/tablogo1.png" alt="DUSK" style="height: 32px;">
+      </a>
+
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="index.html#hero">Home</a></li>
+        <li><a href="index.html#collections">Collections</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="index.html#story">About Us</a></li>
+        <li><a href="index.html#newsletter">Contact</a></li>
+      </ul>
+
+      <div class="navbar__actions">
+        <!-- Account Icon -->
+        <a href="SignInPage.html" class="navbar__icon" id="navAccountIcon" aria-label="Account">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======== AUTH SECTION ======== -->
+  <section class="auth-section" id="auth" style="margin-top: var(--nav-height);">
+    <!-- Removed .container and .reveal to let grid fill the screen naturally -->
+    <div class="auth-section__inner">
+
+      <!-- Left Side: Form -->
+      <div class="auth-section__form-wrapper">
+        <div class="auth-section__form-container">
+          <div class="auth-section__header">
+            <h3 class="auth-section__title" id="authTitle">Sign In</h3>
+            <p class="auth-section__subtitle" id="authSubtitle">Welcome back to DUSK MNL</p>
+          </div>
+
+          <form class="auth-section__form" id="authForm" action="#">
+            <!-- Message Container for Errors & Success -->
+            <div class="auth-section__message" id="authMessage" style="display: none;"></div>
+
+            <div class="auth-section__input-group auth-section__name-group" id="authNameGroup" style="display: none;">
+              <label for="authName">Full Name</label>
+              <input type="text" id="authName" placeholder="Enter your full name">
+            </div>
+            <div class="auth-section__input-group">
+              <label for="authEmail">Email</label>
+              <input type="email" id="authEmail" placeholder="Enter your email" required>
+            </div>
+            <div class="auth-section__input-group">
+              <label for="authPassword">Password</label>
+              <div class="auth-section__password-wrapper">
+                <input type="password" id="authPassword" placeholder="Enter your password" required>
+                <button type="button" class="auth-section__eye-btn" id="togglePasswordBtn"
+                  aria-label="Toggle password visibility">
+                  <svg viewBox="0 0 24 24" class="eye-icon">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="auth-section__input-group auth-section__confirm-group" id="authConfirmGroup"
+              style="display: none;">
+              <label for="authConfirmPassword">Confirm Password</label>
+              <div class="auth-section__password-wrapper">
+                <input type="password" id="authConfirmPassword" placeholder="Confirm your password">
+                <button type="button" class="auth-section__eye-btn" id="toggleConfirmPasswordBtn"
+                  aria-label="Toggle confirm password visibility">
+                  <svg viewBox="0 0 24 24" class="eye-icon">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Checkbox Section -->
+            <div class="auth-section__options">
+              <div class="auth-section__options-row">
+                <!-- Remember Me (Sign In only) -->
+                <label class="auth-section__checkbox-wrapper" id="rememberMeWrapper">
+                  <input type="checkbox" id="authRemember" class="auth-section__checkbox">
+                  <span class="auth-section__checkbox-label">Remember me</span>
+                </label>
+
+                <div class="auth-section__forgot-password" id="forgotPasswordWrapper">
+                  <a href="#" class="auth-section__forgot-link">Forgot password?</a>
+                </div>
+              </div>
+
+              <!-- Terms & Privacy (Sign Up only) -->
+              <label class="auth-section__checkbox-wrapper" id="termsWrapper" style="display: none;">
+                <input type="checkbox" id="authTerms" class="auth-section__checkbox">
+                <span class="auth-section__checkbox-label">I agree to the <a href="#">Terms & Conditions</a> and <a
+                    href="#">Privacy Policy</a></span>
+              </label>
+            </div>
+
+            <button type="submit" class="auth-section__btn btn">Sign In</button>
+          </form>
+
+          <div class="auth-section__footer">
+            <p id="authToggleText">Don't have an account? <a href="#" id="authToggleLink">Sign Up</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side: Promotional Content -->
+      <div class="auth-section__promo">
+        <p class="auth-section__promo-tag">SPRING / SUMMER 2026</p>
+        <video src="assets/images/logorotating.mp4" class="auth-section__promo-img" autoplay loop muted playsinline
+          aria-label="DUSK Brand Logo"></video>
+        <p class="auth-section__promo-text">Welcome to DUSK MNL—where Manila’s streets meet bold style. Sign in to
+          discover timeless streetwear, embrace the night, and express your unique vibe. Explore our world, own your
+          look now.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======== FOOTER ======== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__brand-name">DUSK MNL</p>
+          <p class="footer__brand-desc">Timeless clothing for the modern individual. Quality craftsmanship meets
+            minimalist design.</p>
+          <div class="footer__socials" style="margin-top: 1.2rem;">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="17.5" cy="6.5" r="1.5" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5 0-.28-.03-.56-.08-.83A7.72 7.72 0 0 0 23 3z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Shop</h4>
+          <ul class="footer__list">
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Bestsellers</a></li>
+            <li><a href="#">Essentials</a></li>
+            <li><a href="#">Sale</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Company</h4>
+          <ul class="footer__list">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Support</h4>
+          <ul class="footer__list">
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 DUSK. All rights reserved.</p>
+        <div class="footer__bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

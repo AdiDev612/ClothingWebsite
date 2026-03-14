@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DUSK MNL - Dashboard</title>
+  <link rel="icon" type="image/png" href="assets/images/tablogo1.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-body" data-role="staff"> <!-- Defaulting to staff for testing restrictions -->
+
+  <div class="dashboard-layout">
+    
+    <!-- ======== SIDEBAR ======== -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="dashboard-sidebar__header">
+        <a href="index.html" class="navbar__logo">
+          <img src="assets/images/tablogo1.png" alt="DUSK" style="height: 28px;">
+          <span>Admin</span>
+        </a>
+        <button class="dashboard-sidebar__close" id="sidebarClose" aria-label="Close sidebar">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="dashboard-sidebar__nav">
+        <a href="#overview" class="dashboard-nav-item active" data-target="overview">
+          <svg viewBox="0 0 24 24" class="dashboard-icon"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          Overview
+        </a>
+        <a href="#orders" class="dashboard-nav-item" data-target="orders">
+          <svg viewBox="0 0 24 24" class="dashboard-icon"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          Orders
+        </a>
+        <a href="#products" class="dashboard-nav-item" data-target="products">
+          <svg viewBox="0 0 24 24" class="dashboard-icon"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+          Products
+        </a>
+        <a href="#customers" class="dashboard-nav-item" data-target="customers">
+          <svg viewBox="0 0 24 24" class="dashboard-icon"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Customers
+        </a>
+        <a href="#marketing" class="dashboard-nav-item" data-target="marketing">
+          <svg viewBox="0 0 24 24" class="dashboard-icon"><path d="M20.5 8.5L20 8M14 2L13.5 2.5"></path><path d="M14 6L14 12"></path></svg>
+          Marketing
+        </a>
+        <a href="#settings" class="dashboard-nav-item admin-only-item" data-target="settings">
+          <svg viewBox="0 0 24 24" class="dashboard-icon"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          Settings
+        </a>
+      </nav>
+      <div class="dashboard-sidebar__footer">
+        <a href="SignInPage.html" class="dashboard-nav-item">
+          <svg viewBox="0 0 24 24" class="dashboard-icon"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- ======== MAIN CONTENT AREA ======== -->
+    <main class="dashboard-main">
+      
+      <!-- Topbar -->
+      <header class="dashboard-topbar">
+        <div class="dashboard-topbar__left">
+          <button class="hamburger dashboard-hamburger" id="dashboardHamburger" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+        <div class="dashboard-topbar__right">
+          <button class="dashboard-topbar__btn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span class="notification-dot"></span>
+          </button>
+          <div class="dashboard-profile">
+            <img src="https://ui-avatars.com/api/?name=Admin+User&background=fff&color=000" alt="Profile" class="dashboard-profile__img">
+          </div>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <div class="dashboard-content">
+        
+        <!-- === OVERVIEW SECTION === -->
+        <section id="view-overview" class="dashboard-view active">
+          <h2 class="dashboard-page-title">Overview</h2>
+          
+          <div class="dashboard-stats-grid">
+            <div class="dashboard-stat-card">
+              <p class="stat-card__label">Total Revenue</p>
+              <h3 class="stat-card__value">₱1,240,500</h3>
+              <p class="stat-card__trend positive">↑ 12% this month</p>
+            </div>
+            <div class="dashboard-stat-card">
+              <p class="stat-card__label">Total Orders</p>
+              <h3 class="stat-card__value">1,432</h3>
+              <p class="stat-card__trend positive">↑ 8% this month</p>
+            </div>
+            <div class="dashboard-stat-card">
+              <p class="stat-card__label">Active Visitors</p>
+              <h3 class="stat-card__value">42</h3>
+              <p class="stat-card__trend neutral">Live</p>
+            </div>
+          </div>
+
+          <div class="dashboard-section-header" style="margin-top: 2rem;">
+            <h3>Recent Orders</h3>
+            <a href="#orders" class="dashboard-link" onclick="document.querySelector('[data-target=\'orders\']').click()">View All</a>
+          </div>
+          
+          <div class="dashboard-table-container">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>#ORD-8942</td>
+                  <td>John Smith</td>
+                  <td>Today, 2:45 PM</td>
+                  <td>₱3,400</td>
+                  <td><span class="dashboard-badge badge-pending">Pending</span></td>
+                </tr>
+                <tr>
+                  <td>#ORD-8941</td>
+                  <td>Sarah Lee</td>
+                  <td>Today, 11:20 AM</td>
+                  <td>₱1,200</td>
+                  <td><span class="dashboard-badge badge-processing">Processing</span></td>
+                </tr>
+                <tr>
+                  <td>#ORD-8940</td>
+                  <td>Miguel Santos</td>
+                  <td>Yesterday</td>
+                  <td>₱5,600</td>
+                  <td><span class="dashboard-badge badge-shipped">Shipped</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- === PRODUCTS SECTION === -->
+        <section id="view-products" class="dashboard-view">
+          <div class="dashboard-section-header">
+             <h2 class="dashboard-page-title">Products</h2>
+             <button class="btn btn--small" id="btnUploadProduct">Upload New Product</button>
+          </div>
+
+          <!-- Upload Product Form (Hidden by default) -->
+          <div class="dashboard-form-panel" id="uploadProductPanel" style="display: none; margin-bottom: 2rem; border: 1px solid var(--color-border); padding: 1.5rem; background: var(--color-bg);">
+            <div class="dashboard-section-header">
+              <h3>Add New Product</h3>
+              <button class="btn btn--outline btn--small" id="btnCancelUpload">Cancel</button>
+            </div>
+            <form class="dashboard-form" style="margin-top: 1rem;">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Product Name</label>
+                  <input type="text" placeholder="e.g. Essential Heavyweight Tee">
+                </div>
+                <div class="form-group">
+                  <label>Price (₱)</label>
+                  <input type="number" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                  <label>Category</label>
+                  <select>
+                    <option>Streetwear</option>
+                    <option>Essentials</option>
+                    <option>Outerwear</option>
+                    <option>Accessories</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Status</label>
+                  <select>
+                    <option>Active</option>
+                    <option>Draft</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group" style="margin-top: 1rem;">
+                <label>Description</label>
+                <textarea rows="4" placeholder="Product details and fabric info..."></textarea>
+              </div>
+              <div class="form-group" style="margin-top: 1rem;">
+                <label>Images</label>
+                <div class="image-upload-area" style="border: 2px dashed var(--color-border); padding: 2rem; text-align: center; cursor: pointer;">
+                   <p>Click to browse or drag and drop images here</p>
+                </div>
+              </div>
+              <button type="button" class="btn" style="margin-top: 1.5rem;" onclick="alert('Product saved successfully!')">Save Product</button>
+            </form>
+          </div>
+          
+          <div class="dashboard-table-container">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Inventory</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                      <div style="width: 40px; height: 40px; background: #eee;"></div>
+                      <div>
+                        <strong>Sunset Hoodie</strong>
+                        <div style="font-size: 0.8rem; color: #666;">Sizes: S, M, L, XL</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Streetwear</td>
+                  <td>142 in stock</td>
+                  <td><span class="dashboard-badge badge-active">Active</span></td>
+                  <td>
+                    <button class="btn-action">Edit</button>
+                    <button class="btn-action req-admin" style="color: #e74c3c; margin-left: 0.5rem;" onclick="confirm('Are you sure you want to delete this product?')">Delete</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                      <div style="width: 40px; height: 40px; background: #eee;"></div>
+                      <div>
+                        <strong>Canvas Tote Bag</strong>
+                        <div style="font-size: 0.8rem; color: #666;">One Size</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Accessories</td>
+                  <td><span style="color: #e74c3c;">5 in stock (Low)</span></td>
+                  <td><span class="dashboard-badge badge-active">Active</span></td>
+                  <td>
+                    <button class="btn-action">Edit</button>
+                    <button class="btn-action req-admin" style="color: #e74c3c; margin-left: 0.5rem;" onclick="confirm('Are you sure you want to delete this product?')">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- === ORDERS SECTION === -->
+        <section id="view-orders" class="dashboard-view">
+          <div class="dashboard-section-header">
+             <h2 class="dashboard-page-title">Orders Management</h2>
+          </div>
+
+          <!-- Orders Filters & Actions -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+             <div style="display: flex; gap: 0.5rem; flex: 1; min-width: 300px;">
+                <input type="text" placeholder="Search Order ID, Customer..." style="padding: 0.5rem 1rem; border: 1px solid var(--color-border); border-radius: 4px; flex: 1;">
+                <select style="padding: 0.5rem; border: 1px solid var(--color-border); border-radius: 4px; background: var(--color-bg);">
+                   <option value="">All Statuses</option>
+                   <option value="pending">Pending</option>
+                   <option value="processing">Processing</option>
+                   <option value="shipped">Shipped</option>
+                   <option value="delivered">Delivered</option>
+                   <option value="canceled">Canceled</option>
+                </select>
+                <input type="date" style="padding: 0.5rem; border: 1px solid var(--color-border); border-radius: 4px; background: var(--color-bg);">
+             </div>
+             <div style="display: flex; gap: 0.5rem;">
+                <button class="btn btn--outline btn--small req-admin" onclick="alert('Exporting to CSV...')">Export CSV</button>
+             </div>
+          </div>
+
+          <!-- Bulk Actions Bar (Hidden by default, shown via JS when checkboxes are ticked) -->
+          <div id="bulkActionsBar" style="display: none; background: #e0f2fe; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; align-items: center; justify-content: space-between;">
+             <span style="font-weight: 500; color: #075985;">2 Orders Selected</span>
+             <div style="display: flex; gap: 0.5rem;">
+                <select style="padding: 0.5rem; border: 1px solid #7dd3fc; border-radius: 4px; background: white;">
+                   <option>Update Status...</option>
+                   <option>Mark as Shipped</option>
+                   <option>Mark as Processing</option>
+                </select>
+                <button class="btn btn--small" style="background: #0ea5e9; border: none;">Apply</button>
+             </div>
+          </div>
+
+          <!-- Orders Table -->
+          <div class="dashboard-table-container">
+            <table class="dashboard-table">
+              <thead>
+                <tr>
+                  <th><input type="checkbox" id="selectAllOrders" onchange="toggleBulkActions()"></th>
+                  <th>Order ID</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="checkbox" class="order-checkbox" onchange="toggleBulkActions()"></td>
+                  <td><strong>#ORD-8942</strong></td>
+                  <td>Oct 24, 2023 2:45 PM</td>
+                  <td>John Smith<br><span style="font-size: 0.75rem; color: #666;">john@example.com</span></td>
+                  <td>₱3,400.00</td>
+                  <td><span class="dashboard-badge badge-pending">Pending</span></td>
+                  <td><button class="btn-action view-order-btn">View Details</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="order-checkbox" onchange="toggleBulkActions()"></td>
+                  <td><strong>#ORD-8941</strong></td>
+                  <td>Oct 24, 2023 11:20 AM</td>
+                  <td>Sarah Lee<br><span style="font-size: 0.75rem; color: #666;">sarah@example.com</span></td>
+                  <td>₱1,200.00</td>
+                  <td><span class="dashboard-badge badge-processing">Processing</span></td>
+                  <td><button class="btn-action view-order-btn">View Details</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" class="order-checkbox" onchange="toggleBulkActions()"></td>
+                  <td><strong>#ORD-8940</strong></td>
+                  <td>Oct 23, 2023 4:10 PM</td>
+                  <td>Miguel Santos<br><span style="font-size: 0.75rem; color: #666;">miguel@example.com</span></td>
+                  <td>₱5,600.00</td>
+                  <td><span class="dashboard-badge badge-shipped">Shipped</span></td>
+                  <td><button class="btn-action view-order-btn">View Details</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- === ORDER DETAILS MODAL OVERLAY === -->
+        <div id="orderDetailsModalOverlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
+            <div style="background: var(--color-bg); width: 90%; max-width: 900px; height: 90vh; border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+               
+               <!-- Modal Header -->
+               <div style="padding: 1.5rem 2rem; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; background: #fafafa;">
+                  <div>
+                     <h2 style="font-size: 1.5rem; margin-bottom: 0.25rem;">Order #ORD-8942</h2>
+                     <p style="color: #666; font-size: 0.85rem;">Oct 24, 2023 at 2:45 PM</p>
+                  </div>
+                  <div style="display: flex; gap: 1rem; align-items: center;">
+                     <button class="btn btn--outline btn--small" onclick="alert('Printing Invoice...')">Print Invoice</button>
+                     <button class="btn-action" style="font-size: 1.5rem; text-decoration: none; padding: 0.5rem;" onclick="closeOrderModal()">&times;</button>
+                  </div>
+               </div>
+
+               <!-- Modal Body (Scrollable) -->
+               <div style="flex: 1; overflow-y: auto; padding: 2rem; display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                  
+                  <!-- Left Col: Items & Totals -->
+                  <div>
+                     <h3 style="margin-bottom: 1rem; font-size: 1.1rem; border-bottom: 1px solid var(--color-border); padding-bottom: 0.5rem;">Order Items</h3>
+                     <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">
+                        <tr style="border-bottom: 1px solid #eee; text-align: left; color: #666; font-size: 0.85rem;">
+                           <th style="padding-bottom: 0.5rem;">Product</th>
+                           <th style="padding-bottom: 0.5rem;">Price</th>
+                           <th style="padding-bottom: 0.5rem;">Qty</th>
+                           <th style="padding-bottom: 0.5rem;">Total</th>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #eee;">
+                           <td style="padding: 1rem 0;">
+                              <strong>Essential Heavyweight Tee</strong><br>
+                              <span style="font-size: 0.8rem; color: #666;">Size: L | Color: Black | SKU: EHT-BLK-L</span>
+                           </td>
+                           <td style="padding: 1rem 0;">₱1,200.00</td>
+                           <td style="padding: 1rem 0;">2</td>
+                           <td style="padding: 1rem 0; font-weight: 600;">₱2,400.00</td>
+                        </tr>
+                        <tr>
+                           <td style="padding: 1rem 0;">
+                              <strong>Everyday Hoodie</strong><br>
+                              <span style="font-size: 0.8rem; color: #666;">Size: M | Color: Grey | SKU: EVH-GRY-M</span>
+                           </td>
+                           <td style="padding: 1rem 0;">₱1,000.00</td>
+                           <td style="padding: 1rem 0;">1</td>
+                           <td style="padding: 1rem 0; font-weight: 600;">₱1,000.00</td>
+                        </tr>
+                     </table>
+
+                     <div style="background: #fdfdfd; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 8px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+                           <span>Subtotal</span><span>₱3,400.00</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+                           <span>Shipping (Standard)</span><span>₱150.00</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.9rem; color: #e74c3c;">
+                           <span>Discount (WELCOME10)</span><span>-₱150.00</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.2rem; border-top: 1px solid #eee; padding-top: 1rem;">
+                           <span>Total</span><span>₱3,400.00</span>
+                        </div>
+                        <div style="margin-top: 1rem; font-size: 0.85rem; color: #666; display: flex; align-items: center; justify-content: space-between;">
+                           <span>Paid via GCash</span>
+                           <span class="dashboard-badge" style="background: #dcfce7; color: #166534;">Payment Received</span>
+                        </div>
+                     </div>
+                     
+                     <div style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 0.5rem; font-size: 1.1rem;">Customer Notes</h3>
+                        <p style="background: #f9f9f9; padding: 1rem; border-radius: 4px; font-style: italic; font-size: 0.9rem; color: #555;">"Please leave package at the front desk. Thank you!"</p>
+                     </div>
+                  </div>
+
+                  <!-- Right Col: Customer & Status -->
+                  <div>
+                     <div style="background: #f9f9f9; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem; border: 1px solid #eee;">
+                        <h3 style="font-size: 1rem; margin-bottom: 1rem;">Update Order Status</h3>
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                           <select style="padding: 0.8rem; border: 1px solid var(--color-border); border-radius: 4px;">
+                              <option value="pending" selected>Pending</option>
+                              <option value="processing">Processing</option>
+                              <option value="shipped">Shipped</option>
+                              <option value="delivered">Delivered</option>
+                              <option value="canceled">Canceled</option>
+                           </select>
+                           <button class="btn btn--small" style="width: 100%;">Update Status</button>
+                        </div>
+                        <hr style="border: 0; border-top: 1px solid #ddd; margin: 1.5rem 0;">
+                        <h3 style="font-size: 1rem; margin-bottom: 1rem;">Shipping Details</h3>
+                        <input type="text" placeholder="Tracking Number (LBC/J&T)" style="width: 100%; padding: 0.8rem; border: 1px solid var(--color-border); border-radius: 4px; margin-bottom: 0.5rem;">
+                        <button class="btn btn--outline btn--small" style="width: 100%; margin-bottom: 1rem;">Send Tracking Email</button>
+                        
+                        <div class="req-admin">
+                           <button class="btn-action" style="color: #e74c3c; width: 100%; text-align: center; display: block; padding: 0.5rem 0;" onclick="alert('Opening refund modal...')">Issue Refund</button>
+                        </div>
+                     </div>
+
+                     <div style="border: 1px solid var(--color-border); padding: 1.5rem; border-radius: 8px;">
+                        <h3 style="font-size: 1rem; margin-bottom: 1rem;">Customer Information</h3>
+                        <p style="font-weight: 600; margin-bottom: 0.25rem;">John Smith</p>
+                        <p style="font-size: 0.85rem; color: #555; margin-bottom: 0.25rem;"><a href="mailto:john.smith@gmail.com" style="color: inherit; text-decoration: underline;">john.smith@gmail.com</a></p>
+                        <p style="font-size: 0.85rem; color: #555; margin-bottom: 1rem;">+63 917 123 4567</p>
+
+                        <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: #333;">Shipping Address</h4>
+                        <p style="font-size: 0.85rem; color: #555; line-height: 1.4;">
+                           Unit 4B, Grand Tower<br>
+                           Makati Avenue, Poblacion<br>
+                           Makati City, Metro Manila<br>
+                           1210 Philippines
+                        </p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+        </div>
+        <section id="view-customers" class="dashboard-view">
+          <h2 class="dashboard-page-title">Customers</h2>
+          <p>Customer directory and purchase histories.</p>
+        </section>
+        <section id="view-marketing" class="dashboard-view">
+          <h2 class="dashboard-page-title">Marketing</h2>
+          <p>Discount codes and campaign management.</p>
+        </section>
+        <section id="view-settings" class="dashboard-view req-admin-view">
+          <div class="dashboard-section-header">
+             <h2 class="dashboard-page-title">Store Settings & Staff</h2>
+          </div>
+
+          <!-- Staff Management Sub-section -->
+          <div style="background: var(--color-bg); padding: 2rem; border-radius: 8px; border: 1px solid var(--color-border); margin-bottom: 2rem;">
+             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h3 style="font-size: 1.25rem;">Staff Accounts</h3>
+                <button class="btn btn--small" onclick="document.getElementById('addStaffForm').style.display='block'">+ Add New User</button>
+             </div>
+
+             <!-- Add New User Form (Hidden by default) -->
+             <div id="addStaffForm" style="display: none; background: #f9f9f9; padding: 1.5rem; border: 1px solid #eee; border-radius: 8px; margin-bottom: 1.5rem;">
+                <h4 style="margin-bottom: 1rem; font-size: 1rem;">Create New Account</h4>
+                <div class="dashboard-form">
+                   <div class="form-grid" style="margin-bottom: 1rem;">
+                      <div class="form-group">
+                         <label>Full Name</label>
+                         <input type="text" placeholder="e.g. Jane Doe">
+                      </div>
+                      <div class="form-group">
+                         <label>Email Address</label>
+                         <input type="text" placeholder="jane@duskmnl.com">
+                      </div>
+                      <div class="form-group">
+                         <label>Role</label>
+                         <select>
+                            <option value="staff">Staff (Limited Access)</option>
+                            <option value="admin">Admin (Full Control)</option>
+                         </select>
+                      </div>
+                   </div>
+                   <div style="display: flex; gap: 1rem;">
+                      <button class="btn btn--small" onclick="alert('User created!'); document.getElementById('addStaffForm').style.display='none'">Create User</button>
+                      <button class="btn btn--outline btn--small" onclick="document.getElementById('addStaffForm').style.display='none'">Cancel</button>
+                   </div>
+                </div>
+             </div>
+
+             <!-- Staff List Table -->
+             <div class="dashboard-table-container">
+                <table class="dashboard-table">
+                   <thead>
+                      <tr>
+                         <th>Name</th>
+                         <th>Email</th>
+                         <th>Role</th>
+                         <th>Last Active</th>
+                         <th>Actions</th>
+                      </tr>
+                   </thead>
+                   <tbody>
+                      <tr>
+                         <td>
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                               <img src="https://ui-avatars.com/api/?name=Admin+User&background=000&color=fff" style="width: 32px; height: 32px; border-radius: 50%;">
+                               <strong>Admin User</strong>
+                            </div>
+                         </td>
+                         <td>admin@duskmnl.com</td>
+                         <td><span class="dashboard-badge" style="background: #e2e8f0; color: #1e293b;">Admin</span></td>
+                         <td>Just now</td>
+                         <td>
+                            <span style="color: #94a3b8; font-size: 0.85rem; font-style: italic;">Cannot Remove Self</span>
+                         </td>
+                      </tr>
+                      <tr>
+                         <td>
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                               <img src="https://ui-avatars.com/api/?name=Mark+Reyes&background=f1f5f9&color=475569" style="width: 32px; height: 32px; border-radius: 50%;">
+                               <strong>Mark Reyes</strong>
+                            </div>
+                         </td>
+                         <td>mark@duskmnl.com</td>
+                         <td><span class="dashboard-badge" style="background: #f1f5f9; color: #475569;">Staff</span></td>
+                         <td>2 hours ago</td>
+                         <td>
+                            <button class="btn-action" style="color: #e74c3c;" onclick="confirm('Are you sure you want to remove Mark Reyes?')">Remove</button>
+                         </td>
+                      </tr>
+                   </tbody>
+                </table>
+             </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+
+</html>
