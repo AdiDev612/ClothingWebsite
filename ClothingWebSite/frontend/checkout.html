@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | DUSK MNL</title>
+  <link rel="icon" type="image/png" href="assets/images/tablogo1.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="checkout-page">
+
+  <!-- ======== NAVBAR ======== -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="container">
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="index.html" class="navbar__logo">
+        <img src="assets/images/tablogo1.png" alt="DUSK" style="height: 32px;">
+      </a>
+
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="index.html#story">About</a></li>
+        <li><a href="index.html#newsletter">Contact</a></li>
+      </ul>
+
+      <div class="navbar__actions">
+        <!-- Account Dropdown -->
+        <div class="navbar__dropdown" id="profileDropdown">
+          <a href="SignInPage.html" class="navbar__icon" aria-label="Account">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.5">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="dashboard.html" class="dropdown-item">
+              <span>Profile</span>
+            </a>
+            <a href="settings.html" class="dropdown-item">
+              <span>Settings</span>
+            </a>
+            <hr class="dropdown-divider">
+            <a href="SignInPage.html" class="dropdown-item dropdown-item--logout">
+              <span>Log out</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="checkout-main">
+    <div class="checkout-container">
+      <!-- LEFT: Image Section -->
+      <div class="checkout-image-wrapper">
+        <img src="" alt="Product Image" id="checkoutProductImage" class="checkout-img">
+        <div class="checkout-product-overlay">
+            <h2 id="checkoutProductTitle">Product Title</h2>
+            <p id="checkoutProductPrice">₱0.00</p>
+            <p id="checkoutProductSize">Size: S</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form Section -->
+      <div class="checkout-form-wrapper">
+        <div class="checkout-form-container">
+          <a href="cart.html" class="back-to-cart">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+            Back to Cart
+          </a>
+          <h1 class="checkout-title">Checkout</h1>
+          
+          <form id="checkoutForm" class="checkout-form">
+            <div class="form-section">
+              <h3>Contact Information</h3>
+              <div class="form-group">
+                <input type="email" placeholder="Email Address" required>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Shipping Address</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <input type="text" placeholder="First Name" required>
+                </div>
+                <div class="form-group">
+                  <input type="text" placeholder="Last Name" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <input type="text" placeholder="Address" required>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <input type="text" placeholder="City" required>
+                </div>
+                <div class="form-group">
+                  <input type="text" placeholder="Postal Code" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>Payment</h3>
+              <div class="payment-options">
+                <label class="payment-option active">
+                  <input type="radio" name="payment" value="card" checked>
+                  <span>Credit Card</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="paypal">
+                  <span>PayPal</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="cod">
+                  <span>Cash on Delivery</span>
+                </label>
+              </div>
+              <div id="cardDetails" class="form-group">
+                <input type="text" placeholder="Card Number" required>
+                <div class="form-row" style="margin-top: 1rem;">
+                    <input type="text" placeholder="MM / YY" required>
+                    <input type="text" placeholder="CVV" required>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full checkout-submit-btn">Complete Purchase</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======== FOOTER ======== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__brand-name">DUSK MNL</p>
+          <p class="footer__brand-desc">Timeless clothing for the modern individual. Quality craftsmanship meets
+            minimalist design.</p>
+          <div class="footer__socials" style="margin-top: 1.2rem;">
+            <a href="#" aria-label="Instagram">
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="17.5" cy="6.5" r="1.5" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Twitter">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5 0-.28-.03-.56-.08-.83A7.72 7.72 0 0 0 23 3z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg viewBox="0 0 24 24">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Shop</h4>
+          <ul class="footer__list">
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Bestsellers</a></li>
+            <li><a href="#">Essentials</a></li>
+            <li><a href="#">Sale</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Company</h4>
+          <ul class="footer__list">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer__heading">Support</h4>
+          <ul class="footer__list">
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 DUSK. All rights reserved.</p>
+        <div class="footer__bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+
+</html>

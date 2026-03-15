@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings</title>
+  <link rel="icon" type="image/png" href="assets/images/tablogo1.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="settings-page">
+
+  <!-- ======== NAVBAR ======== -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="container">
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <a href="index.html" class="navbar__logo">
+        <img src="assets/images/tablogo1.png" alt="DUSK" style="height: 32px;">
+      </a>
+
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#collections">Collections</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="index.html#story">About Us</a></li>
+        <li><a href="index.html#newsletter">Contact</a></li>
+      </ul>
+
+      <div class="navbar__actions">
+        <!-- Account Dropdown -->
+        <div class="navbar__dropdown" id="profileDropdown">
+          <a href="SignInPage.html" class="navbar__icon" id="navAccountIcon" aria-label="Account">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" fill="none" stroke-width="1.5">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="dashboard.html" class="dropdown-item" id="profileLink">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span>Profile</span>
+            </a>
+            <a href="settings.html" class="dropdown-item" id="settingsLink">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Settings</span>
+            </a>
+            <a href="cart.html" class="dropdown-item">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+              <span>Cart</span>
+            </a>
+            <hr class="dropdown-divider">
+            <a href="SignInPage.html" class="dropdown-item dropdown-item--logout">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>Log out</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======== SETTINGS CONTENT ======== -->
+  <main class="settings-main container reveal">
+    <div class="settings-header">
+      <h1 class="settings-title">Settings</h1>
+      <p class="settings-subtitle">Manage your profile, security, and notifications.</p>
+    </div>
+
+    <div class="settings-grid">
+      <!-- Sidebar / Tabs -->
+      <aside class="settings-nav">
+        <button class="settings-nav-btn active" data-tab="account">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          Account
+        </button>
+        <button class="settings-nav-btn" data-tab="appearance">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          Appearance
+        </button>
+        <button class="settings-nav-btn" data-tab="security">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Security
+        </button>
+        <button class="settings-nav-btn" data-tab="privacy">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          Privacy
+        </button>
+        <button class="settings-nav-btn" data-tab="addresses">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          Addresses
+        </button>
+        <button class="settings-nav-btn" data-tab="notifications">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          Notifications
+        </button>
+        <button class="settings-nav-btn" data-tab="support">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          Support & Legal
+        </button>
+      </aside>
+
+      <!-- Content Panels -->
+      <div class="settings-content">
+
+        <!-- Appearance Panel -->
+        <section class="settings-panel" id="appearance-panel" style="display: none;">
+          <div class="panel-header">
+            <h2>Appearance</h2>
+            <p>Customize how the website looks on your device.</p>
+          </div>
+
+          <div class="settings-form" style="margin-top: 2rem;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="languageSelect">Language</label>
+                <select id="languageSelect">
+                  <option value="en">English (US)</option>
+                  <option value="es">Español</option>
+                  <option value="fr">Français</option>
+                  <option value="tl">Tagalog</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="currencySelect">Currency</label>
+                <select id="currencySelect">
+                  <option value="PHP">PHP (₱)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <hr class="panel-divider" style="margin: 2.5rem 0;">
+
+          <div class="theme-switch-container">
+            <h3 class="theme-switch-title">Dark Mode</h3>
+            <div class="theme-switch-wrapper">
+              <input type="checkbox" id="themeToggleCheckbox" hidden>
+              <label for="themeToggleCheckbox" class="theme-switch-label">
+                <div class="theme-switch-ball">
+                  <svg class="sun-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none"
+                    stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                  </svg>
+                  <svg class="moon-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none"
+                    stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                  </svg>
+                </div>
+                <div class="theme-switch-icons">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                  </svg>
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                  </svg>
+                </div>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Account Panel -->
+        <section class="settings-panel active" id="account-panel">
+          <div class="panel-header">
+            <h2>Personal Information</h2>
+            <p>Update your profile details and avatar.</p>
+          </div>
+
+          <div class="profile-upload">
+            <div class="profile-avatar">
+              <img src="https://ui-avatars.com/api/?name=User&background=000&color=fff" alt="Avatar" id="userAvatar">
+              <label for="avatarInput" class="avatar-edit-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              </label>
+              <input type="file" id="avatarInput" hidden accept="image/*">
+            </div>
+            <div class="profile-info">
+              <h3>Profile Picture</h3>
+              <p>JPG, GIF or PNG. Max size of 2MB.</p>
+            </div>
+          </div>
+
+          <form class="settings-form">
+
+            <div class="form-group">
+              <label>Bio</label>
+              <textarea rows="3" placeholder="Tell us a bit about yourself..."></textarea>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- Security Panel -->
+        <section class="settings-panel" id="security-panel" style="display: none;">
+          <div class="panel-header">
+            <h2>Security Settings</h2>
+            <p>Manage your password and account protection.</p>
+          </div>
+
+
+          <div class="security-list">
+            <div class="security-item" role="button">
+              <div class="security-item__info">
+                <span class="security-item__label">Email Address</span>
+                <span class="security-item__value">—</span>
+              </div>
+            </div>
+
+            <div class="security-item" role="button">
+              <div class="security-item__info">
+                <span class="security-item__label">Phone Number</span>
+                <span class="security-item__value">—</span>
+              </div>
+            </div>
+
+            <div class="security-item" role="button">
+              <div class="security-item__info">
+                <span class="security-item__label">Password</span>
+                <span class="security-item__value">••••••••••••</span>
+              </div>
+            </div>
+          </div>
+
+          <hr class="panel-divider">
+
+          <div class="settings-option">
+            <div class="option-text">
+              <h3>Two-Factor Authentication</h3>
+              <p>Add an extra layer of security to your account.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox">
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <hr class="panel-divider">
+
+          <div class="login-activity">
+            <div class="panel-header" style="margin-bottom: 1.5rem;">
+              <h3>Logged in devices</h3>
+              <p>You're currently logged in to your account on these devices.</p>
+            </div>
+
+            <div class="device-list">
+              <div class="device-item active">
+                <div class="device-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="17" x2="12" y2="21"></line>
+                  </svg>
+                </div>
+                <div class="device-info">
+                  <div class="device-name">Current Device (Windows Laptop) <span class="device-status">Active now</span>
+                  </div>
+                  <p>Chrome · Manila, Philippines</p>
+                </div>
+              </div>
+
+              <div class="device-item">
+                <div class="device-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2">
+                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                    <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                  </svg>
+                </div>
+                <div class="device-info">
+                  <div class="device-name">iPhone 13</div>
+                  <p>Safari · Makati, Philippines · 2 hours ago</p>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn--outline logout-all-btn"
+              style="margin-top: 1.5rem; width: fit-content; font-size: 0.85rem;">Log out from all devices</button>
+          </div>
+        </section>
+
+        <!-- Addresses Panel -->
+        <section class="settings-panel" id="addresses-panel" style="display: none;">
+          <div class="panel-header"
+            style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--color-border); padding-bottom: 1.5rem; margin-bottom: 2.5rem;">
+            <div>
+              <h2>Delivery Addresses</h2>
+              <p>Manage your saved shipping addresses.</p>
+            </div>
+            <button class="btn btn--small" id="addAddressBtn">Add New Address</button>
+          </div>
+
+          <div class="address-list">
+            <div class="address-card active">
+              <div class="address-info">
+                <div class="address-tag">Default</div>
+                <h3>John Doe</h3>
+                <p>123 Rizal Avenue, Brgy. 123</p>
+                <p>Makati City, Metro Manila, 1200</p>
+                <p>Philippines</p>
+                <p class="address-phone">+63 912 345 6789</p>
+              </div>
+              <div class="address-actions">
+                <button class="address-action-btn edit">Edit</button>
+                <button class="address-action-btn delete">Remove</button>
+              </div>
+            </div>
+
+            <div class="address-card">
+              <div class="address-info">
+                <h3>John Doe (Office)</h3>
+                <p>High Street South Corporate Plaza</p>
+                <p>BGC, Taguig City, 1634</p>
+                <p>Philippines</p>
+                <p class="address-phone">+63 912 345 6789</p>
+              </div>
+              <div class="address-actions">
+                <button class="address-action-btn edit">Edit</button>
+                <button class="address-action-btn delete">Remove</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Privacy Panel -->
+        <section class="settings-panel" id="privacy-panel" style="display: none;">
+          <div class="panel-header">
+            <h2>Privacy Control</h2>
+            <p>Manage how your data is used and shared.</p>
+          </div>
+
+          <div class="settings-option">
+            <div class="option-text">
+              <h3>Private Profile</h3>
+              <p>Only visible to friends and recognized users.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox">
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <div class="settings-option">
+            <div class="option-text">
+              <h3>Data Collection</h3>
+              <p>Allow us to collect usage data to improve your experience.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Notifications Panel -->
+        <section class="settings-panel" id="notifications-panel" style="display: none;">
+          <div class="panel-header">
+            <h2>Notifications</h2>
+            <p>Choose which notifications you want to receive.</p>
+          </div>
+
+          <div class="settings-option">
+            <div class="option-text">
+              <h3>Email Notifications</h3>
+              <p>Get updates on orders and new arrivals.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <div class="settings-option">
+            <div class="option-text">
+              <h3>SMS Alerts</h3>
+              <p>Receive order tracking updates via SMS.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox">
+              <span class="slider round"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Support Panel -->
+        <section class="settings-panel" id="support-panel" style="display: none;">
+          <div class="panel-header">
+            <h2>Support & Legal</h2>
+            <p>Important for trust and compliance.</p>
+          </div>
+
+          <div class="security-list">
+            <div class="security-item" role="button" id="contactSupportBtn">
+              <div class="security-item__info">
+                <span class="security-item__value">Contact Support</span>
+              </div>
+            </div>
+
+            <!-- Inline Support Form -->
+            <div id="supportFormContainer" class="inline-form-container" style="display: none;">
+              <form class="support-form" id="supportForm">
+                <div class="form-group">
+                  <label>Issue Type:</label>
+                  <select id="issueType" required>
+                    <option value="" disabled selected>Select an issue</option>
+                    <option value="order">Order Issue</option>
+                    <option value="shipping">Shipping Problem</option>
+                    <option value="refund">Return / Refund</option>
+                    <option value="payment">Payment Issue</option>
+                    <option value="product">Product Question</option>
+                    <option value="account">Account Problem</option>
+                    <option value="bug">Website Bug</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Other Details:</label>
+                  <textarea id="supportComments" rows="4"
+                    placeholder="Please provide any additional information here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label>Attachment (Optional)</label>
+                  <div class="file-upload-wrapper">
+                    <input type="file" id="supportAttachment" accept="image/*" hidden>
+                    <label for="supportAttachment" class="file-upload-label">
+                      <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none"
+                        stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                      </svg>
+                      <span>Upload Image</span>
+                    </label>
+                    <div id="imagePreview" class="image-preview" style="display: none;">
+                      <img src="" alt="Preview">
+                      <button type="button" class="remove-preview" id="removePreviewBtn">
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none"
+                          stroke-width="2">
+                          <line x1="18" y1="6" x2="6" y2="18"></line>
+                          <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-actions" style="margin-top: 1.5rem;">
+                  <button type="submit" class="btn btn--full">Submit Request</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="security-item" role="button" onclick="window.location.href='terms.html'">
+              <div class="security-item__info">
+                <span class="security-item__value">Terms & Conditions</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+
+
+  <!-- ======== SAVE BAR ======== -->
+  <div class="save-bar" id="saveBar">
+    <div class="container container--save-bar">
+      <p class="save-bar__text">You have unsaved changes</p>
+      <div class="save-bar__actions">
+        <button class="btn btn--link" id="discardChangesBtn">Discard</button>
+        <button class="btn btn--primary btn--small" id="saveChangesBtn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======== SAVED TOAST ======== -->
+  <div class="saved-toast" id="savedToast">
+    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2.5">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    Changes saved successfully
+  </div>
+
+  <!-- ======== FOOTER ======== -->
+  <footer class="footer">
+    <div class="container container--footer">
+      <div class="footer__grid">
+        <div class="footer__col">
+          <h4 class="footer__title">DUSK MNL</h4>
+          <p class="footer__desc">Timeless, premium garments for the mindful individual. Designed for longevity and
+            style.</p>
+        </div>
+        <div class="footer__col">
+          <h5 class="footer__subtitle">Shop</h5>
+          <ul class="footer__list">
+            <li><a href="shop.html">New Arrivals</a></li>
+            <li><a href="shop.html">Best Sellers</a></li>
+            <li><a href="shop.html">Collections</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h5 class="footer__subtitle">Company</h5>
+          <ul class="footer__list">
+            <li><a href="index.html#story">Our Story</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h5 class="footer__subtitle">Contact</h5>
+          <ul class="footer__list">
+            <li><a href="mailto:hello@duskmnl.com">hello@duskmnl.com</a></li>
+            <li>Manila, Philippines</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2023 DUSK MNL. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Tab Switching Logic with Persistence
+    const tabBtns = document.querySelectorAll('.settings-nav-btn');
+    const panels = document.querySelectorAll('.settings-panel');
+
+    const switchTab = (targetId) => {
+      // Update Buttons
+      tabBtns.forEach(b => {
+        if (b.getAttribute('data-tab') === targetId) {
+          b.classList.add('active');
+        } else {
+          b.classList.remove('active');
+        }
+      });
+
+      // Update Panels
+      panels.forEach(p => {
+        if (p.id === targetId + '-panel') {
+          p.style.display = 'block';
+        } else {
+          p.style.display = 'none';
+        }
+      });
+
+      localStorage.setItem('activeSettingsTab', targetId);
+    };
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.getAttribute('data-tab'));
+      });
+    });
+
+    // Initialize state from storage
+    const savedTab = localStorage.getItem('activeSettingsTab') || 'account';
+    switchTab(savedTab);
+
+    // Theme Toggle Logic
+    const themeToggleCheckbox = document.getElementById('themeToggleCheckbox');
+
+    const setTheme = (theme) => {
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark-theme');
+        themeToggleCheckbox.checked = true;
+      } else {
+        document.documentElement.classList.remove('dark-theme');
+        themeToggleCheckbox.checked = false;
+      }
+      localStorage.setItem('theme', theme);
+    };
+
+    // Initialize state
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    setTheme(currentTheme);
+
+    themeToggleCheckbox.addEventListener('change', () => {
+      setTheme(themeToggleCheckbox.checked ? 'dark' : 'light');
+    });
+
+    // Avatar Preview
+    const avatarInput = document.getElementById('avatarInput');
+    const userAvatar = document.getElementById('userAvatar');
+
+    if (avatarInput && userAvatar) {
+      avatarInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            userAvatar.src = event.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    // Support Inline Form Logic
+    const contactSupportBtn = document.getElementById('contactSupportBtn');
+    const supportFormContainer = document.getElementById('supportFormContainer');
+    const supportForm = document.getElementById('supportForm');
+    const attachmentInput = document.getElementById('supportAttachment');
+    const imagePreview = document.getElementById('imagePreview');
+    const previewImg = imagePreview.querySelector('img');
+    const removePreviewBtn = document.getElementById('removePreviewBtn');
+
+    if (contactSupportBtn && supportFormContainer) {
+      contactSupportBtn.addEventListener('click', () => {
+        const isHidden = supportFormContainer.style.display === 'none';
+        supportFormContainer.style.display = isHidden ? 'block' : 'none';
+
+        if (isHidden) {
+          supportFormContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      // Attachment Preview
+      attachmentInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            previewImg.src = event.target.result;
+            imagePreview.style.display = 'block';
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      removePreviewBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        attachmentInput.value = '';
+        imagePreview.style.display = 'none';
+        previewImg.src = '';
+      });
+
+      // Form Submission
+      supportForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const submitBtn = supportForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        // Simulate API call
+        setTimeout(() => {
+          alert('Thank you! Your support request has been sent.');
+          supportForm.reset();
+          imagePreview.style.display = 'none';
+          supportFormContainer.style.display = 'none';
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }, 1500);
+      });
+    }
+
+    // --- Global Save State Logic ---
+    const saveBar = document.getElementById('saveBar');
+    const saveChangesBtn = document.getElementById('saveChangesBtn');
+    const discardChangesBtn = document.getElementById('discardChangesBtn');
+    const savedToast = document.getElementById('savedToast');
+    const settingsInputs = document.querySelectorAll('.settings-panel input, .settings-panel select, .settings-panel textarea');
+
+    let initialValues = new Map();
+
+    const captureInitialValues = () => {
+      settingsInputs.forEach(input => {
+        if (input.type === 'checkbox') {
+          initialValues.set(input, input.checked);
+        } else {
+          initialValues.set(input, input.value);
+        }
+      });
+    };
+
+    const checkForChanges = () => {
+      let isDirty = false;
+      settingsInputs.forEach(input => {
+        const initial = initialValues.get(input);
+        const current = input.type === 'checkbox' ? input.checked : input.value;
+        if (initial !== current) {
+          isDirty = true;
+        }
+      });
+
+      if (isDirty) {
+        saveBar.classList.add('active');
+      } else {
+        saveBar.classList.remove('active');
+      }
+    };
+
+    captureInitialValues();
+
+    settingsInputs.forEach(input => {
+      input.addEventListener('input', checkForChanges);
+      input.addEventListener('change', checkForChanges);
+    });
+
+    saveChangesBtn.addEventListener('click', () => {
+      saveChangesBtn.disabled = true;
+      saveChangesBtn.textContent = 'Saving...';
+
+      // Simulate API call
+      setTimeout(() => {
+        captureInitialValues();
+        saveBar.classList.remove('active');
+        saveChangesBtn.disabled = false;
+        saveChangesBtn.textContent = 'Save Changes';
+
+        // Show Toast
+        savedToast.classList.add('active');
+        setTimeout(() => {
+          savedToast.classList.remove('active');
+        }, 3000);
+      }, 1000);
+    });
+
+    discardChangesBtn.addEventListener('click', () => {
+      settingsInputs.forEach(input => {
+        const initial = initialValues.get(input);
+        if (input.type === 'checkbox') {
+          input.checked = initial;
+        } else {
+          input.value = initial;
+        }
+      });
+      saveBar.classList.remove('active');
+    });
+  </script>
+</body>
+
+</html>

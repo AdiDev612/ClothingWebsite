@@ -4,10 +4,75 @@
 
 document.addEventListener('DOMContentLoaded', () => {
 
+  // --- Theme Initialization ---
+  const applyTheme = (theme) => {
+    const root = document.documentElement;
+    const authVideo = document.getElementById('authPromoVideo');
+    
+    if (theme === 'dark') {
+      root.classList.add('dark-theme');
+      if (authVideo) authVideo.src = 'assets/images/logorotating2.mp4';
+    } else {
+      root.classList.remove('dark-theme');
+      if (authVideo) authVideo.src = 'assets/images/logorotating.mp4';
+    }
+  };
+
+  const currentTheme = localStorage.getItem('theme') || 'light';
+  applyTheme(currentTheme);
+
   // --- Check Auth State ---
   const navAccountIcon = document.getElementById('navAccountIcon');
   if (navAccountIcon) {
     navAccountIcon.style.display = 'flex';
+  }
+
+  // --- Profile Dropdown Toggle ---
+  const profileDropdown = document.getElementById('profileDropdown');
+  if (profileDropdown && navAccountIcon) {
+    navAccountIcon.addEventListener('click', (e) => {
+      // Prevent redirect to SignInPage.html if we want to show dropdown
+      // You can change this to only prevent if the user is already logged in
+      // For now, let's always show dropdown on click
+      e.preventDefault();
+      profileDropdown.classList.toggle('active');
+    });
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!profileDropdown.contains(e.target)) {
+        profileDropdown.classList.remove('active');
+      }
+    });
+
+    // Close dropdown when hitting Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        profileDropdown.classList.remove('active');
+      }
+    });
+
+    // Handle Profile link redirection
+    const profileLink = document.getElementById('profileLink');
+    if (profileLink) {
+      profileLink.addEventListener('click', (e) => {
+        const userSignedIn = localStorage.getItem('userSignedIn') === 'true';
+        if (!userSignedIn) {
+          e.preventDefault();
+          window.location.href = 'SignInPage.html';
+        }
+      });
+    }
+
+    // Handle Settings link redirection
+    const settingsLink = document.getElementById('settingsLink');
+    if (settingsLink) {
+      settingsLink.addEventListener('click', (e) => {
+        // Redirection disabled for now to allow viewing the page
+      });
+    }
+
+    // Direct access check for settings.html removed
   }
 
   // --- Mobile Menu Toggle ---
@@ -387,6 +452,56 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // --- Add to Cart Button Logic ---
+  const addToCartBtn = document.querySelector('.add-to-cart-btn');
+  if (addToCartBtn) {
+    addToCartBtn.addEventListener('click', () => {
+      // 1. Get Product ID from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('id') || '1'; // Default to 1 if no ID
+
+      // 2. Get Product Data (from the shared 'products' object defined later in main.js)
+      const productData = products[productId];
+      if (!productData) return;
+
+      // 3. Get Selected Size
+      const activeSizeBtn = document.querySelector('.size-btn.active');
+      const selectedSize = activeSizeBtn ? activeSizeBtn.textContent : (document.getElementById('selectedSize') ? document.getElementById('selectedSize').textContent : 'S');
+
+      // 4. Get Quantity
+      const quantityInput = document.querySelector('.qty-input');
+      const quantity = quantityInput ? parseInt(quantityInput.value) : 1;
+
+      // 5. Build Cart Item
+      const cartItem = {
+        id: productId,
+        title: productData.title,
+        price: productData.price,
+        image: productData.images[0],
+        size: selectedSize,
+        quantity: quantity
+      };
+
+      // 6. Add to Cart using Utility
+      if (window.CartUtils) {
+        window.CartUtils.addToCart(cartItem);
+        window.CartUtils.showNotification('Added to your cart!');
+        
+        // Visual Feedback
+        const originalText = addToCartBtn.textContent;
+        addToCartBtn.textContent = 'ADDED TO CART ✓';
+        addToCartBtn.classList.add('btn--success');
+        addToCartBtn.disabled = true;
+
+        setTimeout(() => {
+          addToCartBtn.textContent = originalText;
+          addToCartBtn.classList.remove('btn--success');
+          addToCartBtn.disabled = false;
+        }, 2000);
+      }
+    });
+  }
+
   // --- Link Product Cards to Details Page ---
   const productCards = document.querySelectorAll('.product-card');
   if (productCards.length > 0) {
@@ -479,36 +594,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // ============================================
   // DYNAMIC PRODUCT LOADING
   // ============================================
-  const products = {
-    "1": {
-      title: "DuskY2K Tshirt",
-      price: "$45.00",
-      images: ["assets/images/DuskY2K1.png", "assets/images/DuskY2K2.jpg"],
-      description: "Stay comfortable and stylish with our DuskY2K Tshirt. Made from premium, breathable fabric, this tee features a relaxed boxy silhouette suitable for everyday wear.",
-      features: ["Boxy, relaxed fit", "Ribbed crew neckline", "Dropped shoulders", "100% Cotton"]
-    },
-    "2": {
-      title: "DuskV2 Tshirt",
-      price: "$45.00",
-      images: ["assets/images/DuskV2-Front.png", "assets/images/DuskV2-Back.png"],
-      description: "Experience the next level of style with the DuskV2-Front. A modern take on our classic design, featuring bold graphics and superior comfort.",
-      features: ["Modern fit", "High-quality print", "Soft-touch fabric", "100% Premium Cotton"]
-    },
-    "3": {
-      title: "Dusk WideLeg SweatPant-Dull Blue",
-      price: "$50.00",
-      images: ["assets/images/SweatPants1-Front.png", "assets/images/SweatPants1-Back.png"],
-      description: "Experience the next level of style with the Dusk SweatPants. A modern take on our classic design, featuring bold graphics and superior comfort.",
-      features: ["Modern fit", "High-quality print", "Soft-touch fabric", "100% Premium Cotton"]
-    },
-    "4": {
-      title: "Nylon Cargo Pants",
-      price: "$110.00",
-      images: ["https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=800&auto=format&fit=crop"],
-      description: "Technical aesthetics meet streetwear comfort. These Nylon Cargo Pants offer a utilitarian look with the durability you need.",
-      features: ["Side cargo pockets", "Lightweight nylon fabric", "Adjustable ankle cuffs", "Relaxed fit"]
-    }
-  };
+  // Products data moved to js/products.js
+  const products = window.DuskProducts || {};
 
   if (window.location.pathname.includes('product.html')) {
     const urlParams = new URLSearchParams(window.location.search);
